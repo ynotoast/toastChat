@@ -5,13 +5,13 @@
 # feels like setting word to null is good practice
 word = None
 # Not sure what this var should be called... what is the standard here?
-first_time = True
+word_submitted_yet = False
 
 while word != "quit":
-    if first_time == True:
+    if word_submitted_yet == False:
         print("app: Enter a word")
         # putting first_time into this if statement, but considered putting it at the end of the while... this approach seems more efficient
-        first_time = False
+        word_submitted_yet = True
     word = input("user: ")
     if word != "quit":
         print("app: Your word is `" + word + "` please enter a new word:")
