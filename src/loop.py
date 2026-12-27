@@ -1,7 +1,6 @@
 # Some thoughts:
 #   - checking if word != quit on each turn is inefficient
 #   - can the iteration check (x = 0) be done in a more efficient way?
-import time
 
 # feels like setting word to null is good practice
 word = ""
