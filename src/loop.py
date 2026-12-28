@@ -6,7 +6,7 @@ def word_loop(word, response):
     print(response)
     word = input("user: ")
     while word.lower().strip() != "quit":
-        response = "your word is `" + word + "` please enter a new word"
+        response = "app: your word is `" + word + "` please enter a new word"
         print(response)
         word = input("user: ")
 
