@@ -2,7 +2,7 @@ response = "app: Enter a word..." # Response sent by the app
 word = None # word entered by the user
 
 # Take a word as user input, IF the word is not "quit" then output the word, else quit
-def wordLoop(word, response):
+def word_loop(word, response):
     print(response)
     word = input("user: ")
     while word.lower().strip() != "quit":
@@ -10,9 +10,9 @@ def wordLoop(word, response):
         print(response)
         word = input("user: ")
 
-# Call wordLoop until KeyboardInterrupt or function returns
+# Call word_loop until KeyboardInterrupt or function returns
 try:
-    wordLoop(word, response)
+    word_loop(word, response)
 except KeyboardInterrupt:
     print("app: goodbye :)")
 else:
