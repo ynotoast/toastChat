@@ -14,6 +14,6 @@ def word_loop(word, response):
 try:
     word_loop(word, response)
 except KeyboardInterrupt:
-    print("app: goodbye :)")
+    print("\napp: goodbye :)")
 else:
     print("app: goodbye :)")
