@@ -2,18 +2,22 @@
 #   - checking if word != quit on each turn is inefficient
 #   - can the iteration check (x = 0) be done in a more efficient way?
 
-# feels like setting word to null is good practice
+# The word entered by the user
 word = None
 # Not sure what this var should be called... what is the standard here?
 word_submitted_yet = False
+# This seems like a sensible name for the app's response var
+# Response sent by the app
+response = None
 
-while word != "quit":
-    if word_submitted_yet == False:
-        print("app: Enter a word")
-        # putting first_time into this if statement, but considered putting it at the end of the while... this approach seems more efficient
-        word_submitted_yet = True
+def wordLoop(word_submitted_yet):
+    response = "app: Enter a word"
     word = input("user: ")
+    response = "app: Your word is `" + word + "` please enter a new word:"
     if word != "quit":
-        print("app: Your word is `" + word + "` please enter a new word:")
+        print(response)
+        wordLoop(True)
+    else:
+        print("app: goodbye :)")
 
-print("app: goodbye :)")
+wordLoop(False)
