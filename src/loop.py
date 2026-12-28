@@ -1,5 +1,5 @@
-response = "app: Enter a word..." # Response sent by the app (lower) - set to iniital vaule
-word = None
+response = "app: Enter a word..." # Response sent by the app
+word = None # word entered by the user
 
 # Take a word as user input, IF the word is not "quit" then output the word, else quit
 def wordLoop(word, response):
@@ -17,4 +17,3 @@ except KeyboardInterrupt:
     print("app: goodbye :)")
 else:
     print("app: goodbye :)")
-# It would be great if we could also except when quit is entered it feels more logical, but I dont know how we would do this.
