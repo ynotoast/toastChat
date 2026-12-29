@@ -21,8 +21,8 @@ def ollama_request(prompt):
         "think": False
     }
     response = requests.post(url, json=json_data)
-    response = json.loads(response.text) # fetch response text
-    model_response = response["response"] # extract model response
+    response_text = json.loads(response.text) # fetch response text
+    model_response = response_text["response"] # extract model response
     return model_response
 
 # Main app
