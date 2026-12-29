@@ -21,9 +21,15 @@ def ollama_request(prompt):
         "think": False # thinking takes longer, but still returns a regular response
     }
     response_json = requests.post(url, json=json_data) # request Ollama API
+    if response_json.status_code != 200:
+        print("Ollama Error: " + response_json.status_code)
+        raise error
     response_data = json.loads(response_json.text) # convert JSON to python dict
     model_response = response_data["response"] # extract model response from dict
     return model_response
+
+class error(Exception):
+    pass
 
 # Main app
 try:
@@ -31,6 +37,8 @@ try:
 except KeyboardInterrupt:
     print(closing_message)
 except EOFError:
+    print(closing_message)
+except error:
     print(closing_message)
 else:
     print(closing_message)
