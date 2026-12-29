@@ -20,9 +20,9 @@ def ollama_request(prompt):
         "stream": False,
         "think": False
     }
-    response = requests.post(url, json=json_data)
-    response_text = json.loads(response.text) # fetch response text
-    model_response = response_text["response"] # extract model response
+    response_json = requests.post(url, json=json_data) # request Ollama API
+    response_data = json.loads(response_json.text) # convert JSON to python dict
+    model_response = response_data["response"] # extract model response from dict
     return model_response
 
 # Main app
