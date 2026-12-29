@@ -8,7 +8,7 @@ def chat():
     print("app: Enter your prompt...")
     prompt = input("user: ")
     while prompt.lower().strip() != "quit":
-        print(ollama_request(prompt))
+        print("app: " + ollama_request(prompt))
         prompt = input("user: ")
 
 # Handles requests/ responses to/from Ollama
