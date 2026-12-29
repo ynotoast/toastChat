@@ -17,8 +17,8 @@ def ollama_request(prompt):
     json_data = {
         "model": "qwen3.5:2b",
         "prompt": prompt,
-        "stream": False,
-        "think": False
+        "stream": False, # streaming returns multiple pieces of json in the `response`
+        "think": False # thinking takes longer, but still returns a regular response
     }
     response_json = requests.post(url, json=json_data) # request Ollama API
     response_data = json.loads(response_json.text) # convert JSON to python dict
