@@ -43,5 +43,6 @@ except error:
     print(closing_message)
 except requests.ConnectionError:
     print("API Error: Ollama API is not reachable.")
+    print(closing_message)
 else:
     print(closing_message)
